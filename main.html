@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ESHS Browser</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    .topbar {
+      background: #222;
+      color: #fff;
+      padding: 10px;
+      display: flex;
+    }
+    .topbar input {
+      flex: 1;
+      padding: 8px;
+      font-size: 14px;
+      border: none;
+      border-radius: 4px;
+      margin-right: 10px;
+    }
+    .topbar button {
+      padding: 8px 16px;
+      border: none;
+      background: #0af;
+      color: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .browser-frame {
+      flex: 1;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <input type="text" id="urlBar" placeholder="Enter a URL...">
+    <button onclick="loadSite()">Go</button>
+  </div>
+  <iframe id="browserFrame" class="browser-frame"></iframe>
+
+  <script>
+    function loadSite() {
+      const url = document.getElementById("urlBar").value;
+      const frame = document.getElementById("browserFrame");
+
+      // Make sure the URL has https://
+      let site = url;
+      if (!site.startsWith("http://") && !site.startsWith("https://")) {
+        site = "https://" + site;
+      }
+
+      frame.src = site;
+    }
+  </script>
+</body>
+</html>
